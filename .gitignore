@@ -2,7 +2,7 @@
 .venv
 
 # Ignore trash files
-test
+test.sql
 
 # Ignore the data files and share onle the data generation script
 100Records_SDG/
@@ -12,7 +12,7 @@ test_1k/
 test_50k/
 __pycache__/
 !2Parquet.py
-!PROCEDURE_1M_GENERATION.md
+PROCEDURE_1M_GENERATION.md
 !sdg_engine_1m.py
 !sdg_generation.ipynb
 
@@ -21,7 +21,7 @@ __pycache__/
 Codebase/__pycache__/
 
 # Ignore config files
-# Codebase/config.ini
+Codebase/config.ini
 
 # Ignore amendments
 Amendments/*
@@ -33,4 +33,6 @@ Data_Model_Notes.txt
 # Ignore Power BI cache files
 **.abf
 
+
+intro.docx
 
