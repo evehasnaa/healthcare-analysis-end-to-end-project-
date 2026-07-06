@@ -46,6 +46,8 @@ BEGIN
         RETURN;
     END;
 
+    -- TRUNCATE TABLE bronze.encounters;
+
     -- ── Step 1: Cast all 93 source columns to their Bronze types ─────────────
     -- TRY_CAST / TRY_CONVERT return NULL (instead of raising an error) when
     -- a value cannot be converted. This lets us identify bad rows below.
@@ -83,22 +85,21 @@ BEGIN
             TRY_CAST(nt_probnp_pg_ml        AS DECIMAL(10,2))   AS nt_probnp_pg_ml,
             TRY_CAST(medication_adherence_pdc AS DECIMAL(10,4)) AS medication_adherence_pdc,
             TRY_CAST(readmission_30d_flag   AS TINYINT)         AS readmission_30d_flag,
-            
-            -- ✅ تم تغيير الـ Style من 126 لـ 120 ليتوافق مع صيغة بايثون العادية
-            TRY_CONVERT(DATETIME2(0), triage_timestamp,    120) AS triage_timestamp,
-            TRY_CONVERT(DATETIME2(0), admit_timestamp,     120) AS admit_timestamp,
-            TRY_CONVERT(DATETIME2(0), bed_request_time,    120) AS bed_request_time,
-            TRY_CONVERT(DATETIME2(0), bed_assign_time,     120) AS bed_assign_time,
+            -- Operational (style 126 = ISO 8601 format from the CSV)
+            TRY_CONVERT(DATETIME2(0), triage_timestamp,    126) AS triage_timestamp,
+            TRY_CONVERT(DATETIME2(0), admit_timestamp,     126) AS admit_timestamp,
+            TRY_CONVERT(DATETIME2(0), bed_request_time,    126) AS bed_request_time,
+            TRY_CONVERT(DATETIME2(0), bed_assign_time,     126) AS bed_assign_time,
             unit_assigned,
             TRY_CAST(bed_occupancy_pct      AS DECIMAL(8,2))    AS bed_occupancy_pct,
             TRY_CAST(cpt_code               AS INT)             AS cpt_code,
             procedure_display,
-            TRY_CONVERT(DATETIME2(0), or_start,            120) AS or_start,
-            TRY_CONVERT(DATETIME2(0), or_end,              120) AS or_end,
+            TRY_CONVERT(DATETIME2(0), or_start,            126) AS or_start,
+            TRY_CONVERT(DATETIME2(0), or_end,              126) AS or_end,
             TRY_CAST(actual_or_minutes      AS INT)             AS actual_or_minutes,
             TRY_CAST(or_turnover_minutes    AS SMALLINT)        AS or_turnover_minutes,
             TRY_CAST(los_days               AS INT)             AS los_days,
-            TRY_CONVERT(DATETIME2(0), discharge_timestamp, 120) AS discharge_timestamp,
+            TRY_CONVERT(DATETIME2(0), discharge_timestamp, 126) AS discharge_timestamp,
             TRY_CAST(safety_incident_flag   AS TINYINT)         AS safety_incident_flag,
             incident_type,
             incident_severity,
@@ -126,7 +127,7 @@ BEGIN
             TRY_CAST(overtime_hours         AS DECIMAL(8,2))    AS overtime_hours,
             TRY_CAST(burnout_exhaustion_mbi AS DECIMAL(10,4))   AS burnout_exhaustion_mbi,
             TRY_CAST(burnout_cynicism_mbi   AS DECIMAL(10,4))   AS burnout_cynicism_mbi,
-            TRY_CAST(burnout_personal_accomplishment_mbi AS DECIMAL(10,4)) AS burnout_personal_accomplishment_mbi,
+            TRY_CAST(burnout_personal_accomplishment_mbi AS DECIMAL(10,4)) AS burnout_personal_accomplishment_mbi,  -- ++ ADDED: MBI third subscale
             TRY_CAST(turnover_risk_index    AS DECIMAL(10,4))   AS turnover_risk_index,
             TRY_CAST(cahps_nurse_communication   AS DECIMAL(8,2)) AS cahps_nurse_communication,
             TRY_CAST(cahps_doctor_communication  AS DECIMAL(8,2)) AS cahps_doctor_communication,
@@ -143,7 +144,7 @@ BEGIN
             TRY_CAST(kit_current_stock      AS SMALLINT)        AS kit_current_stock,
             TRY_CAST(kit_reorder_point      AS SMALLINT)        AS kit_reorder_point,
             TRY_CAST(kit_lead_time_days     AS SMALLINT)        AS kit_lead_time_days,
-            TRY_CONVERT(DATE, kit_expiration_date, 120)         AS kit_expiration_date, -- ✅ تعديل الـ Style هنا برضه
+            TRY_CONVERT(DATE, kit_expiration_date, 126)         AS kit_expiration_date,
             TRY_CAST(stockout_risk_flag     AS TINYINT)         AS stockout_risk_flag,
             TRY_CAST(weekly_procedure_volume AS SMALLINT)       AS weekly_procedure_volume,
             TRY_CAST(projected_demand_4wk   AS SMALLINT)        AS projected_demand_4wk,
@@ -158,6 +159,8 @@ BEGIN
     ),
 
     -- ── Step 2: Identify rows with any cast failure or range violation ────────
+    -- A failed TRY_CAST on a NOT NULL column produces NULL — detected here.
+    -- The CASE returns NULL for clean rows (no issue found).
     rejects AS (
         SELECT *,
             CASE
@@ -186,7 +189,7 @@ BEGIN
                 WHEN shift_hours              IS NULL THEN 'shift_hours'
                 WHEN patients_per_nurse_ratio IS NULL THEN 'patients_per_nurse_ratio'
                 WHEN burnout_exhaustion_mbi   IS NULL THEN 'burnout_exhaustion_mbi'
-                WHEN burnout_personal_accomplishment_mbi IS NULL THEN 'burnout_personal_accomplishment_mbi'
+                WHEN burnout_personal_accomplishment_mbi IS NULL THEN 'burnout_personal_accomplishment_mbi'  -- ++ ADDED
                 WHEN turnover_risk_index      IS NULL THEN 'turnover_risk_index'
                 WHEN himss_emram_stage        IS NULL THEN 'himss_emram_stage'
                 -- CHECK constraint range violations
@@ -198,7 +201,7 @@ BEGIN
                 WHEN patients_per_nurse_ratio NOT BETWEEN 1 AND 12     THEN 'nurse_ratio_range'
                 WHEN burnout_exhaustion_mbi   NOT BETWEEN 0 AND 6      THEN 'exhaustion_range'
                 WHEN burnout_cynicism_mbi     NOT BETWEEN 0 AND 6      THEN 'cynicism_range'
-                WHEN burnout_personal_accomplishment_mbi NOT BETWEEN 0 AND 6 THEN 'pa_mbi_range'
+                WHEN burnout_personal_accomplishment_mbi NOT BETWEEN 0 AND 6 THEN 'pa_mbi_range'  -- ++ ADDED
                 WHEN turnover_risk_index      NOT BETWEEN 0 AND 1      THEN 'turnover_risk_range'
                 WHEN himss_emram_stage        NOT BETWEEN 0 AND 7      THEN 'himss_stage_range'
                 ELSE NULL   -- NULL = clean row
@@ -207,6 +210,7 @@ BEGIN
     )
 
     -- ── Step 3: Insert only clean rows into Bronze ────────────────────────────
+    -- WHERE failed_col IS NULL keeps only the rows that passed all checks.
     INSERT INTO bronze.encounters (
         _load_batch_id, patient_id, birth_year, age, sex, race_ethnicity, state,
         encounter_id, icd10_code, diagnosis_display, diagnosis_category,
@@ -224,7 +228,7 @@ BEGIN
         nurse_emp_id, nurse_role, nurse_unit, nurse_tenure_years, nurse_fte,
         surgeon_emp_id, surgeon_specialty, shift_hours, patients_per_nurse_ratio,
         overtime_hours, burnout_exhaustion_mbi, burnout_cynicism_mbi,
-        burnout_personal_accomplishment_mbi,
+        burnout_personal_accomplishment_mbi,  -- ++ ADDED: MBI third subscale
         turnover_risk_index,
         cahps_nurse_communication, cahps_doctor_communication, cahps_responsiveness,
         cahps_pain_management, cahps_discharge_info, cahps_care_transition,
@@ -251,7 +255,7 @@ BEGIN
         nurse_emp_id, nurse_role, nurse_unit, nurse_tenure_years, nurse_fte,
         surgeon_emp_id, surgeon_specialty, shift_hours, patients_per_nurse_ratio,
         overtime_hours, burnout_exhaustion_mbi, burnout_cynicism_mbi,
-        burnout_personal_accomplishment_mbi,
+        burnout_personal_accomplishment_mbi,  -- ++ ADDED: MBI third subscale
         turnover_risk_index,
         cahps_nurse_communication, cahps_doctor_communication, cahps_responsiveness,
         cahps_pain_management, cahps_discharge_info, cahps_care_transition,
@@ -263,7 +267,12 @@ BEGIN
     FROM rejects
     WHERE failed_col IS NULL;
 
+    -- Add another table for catching rejected rows.
+
     -- @@ROWCOUNT captures rows inserted by the statement immediately above.
+    -- Rejected count = total staging rows for this batch minus successfully loaded rows.
+    -- We cannot re-query the CTE 'rejects' here — CTEs only exist within the
+    -- single statement that defines them and are gone after the INSERT completes.
     SET @rows_loaded   = @@ROWCOUNT;
     SET @rows_rejected = (
         SELECT COUNT(*) FROM stg.encounters_raw

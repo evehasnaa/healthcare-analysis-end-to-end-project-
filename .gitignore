@@ -2,13 +2,17 @@
 .venv
 
 # Ignore trash files
-Trash
+test
 
 # Ignore the data files and share onle the data generation script
-100Records_SDG/*
-1MRecords_SDG/*
+100Records_SDG/
+!1MRecords_SDG/
+output/
+test_1k/
+test_50k/
+__pycache__/
 !2Parquet.py
-PROCEDURE_1M_GENERATION.md
+!PROCEDURE_1M_GENERATION.md
 !sdg_engine_1m.py
 !sdg_generation.ipynb
 
