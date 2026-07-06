@@ -66,7 +66,7 @@ BEGIN
                      (b.has_diabetes + b.has_hypertension + b.has_chf)
                 THEN 'COMORBIDITY_MISMATCH'
 
-                -- Rule 2: timestamps must be in chronological order
+                -- Rule 2: timestamps must be in chronological orderل
                 WHEN b.triage_timestamp  > b.admit_timestamp      THEN 'TRIAGE_AFTER_ADMIT'
                 WHEN b.admit_timestamp   > b.bed_request_time     THEN 'BED_REQUEST_BEFORE_ADMIT'
                 WHEN b.bed_request_time  > b.bed_assign_time      THEN 'BED_ASSIGN_BEFORE_REQUEST'
