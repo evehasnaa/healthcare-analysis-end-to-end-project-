@@ -24,7 +24,10 @@ Codebase/__pycache__/
 
 # Ignore config files
 Codebase/config.ini
-
+Deliverables/
+Documents/
+Exploration/
+Power_BI_Layer/
 # Ignore amendments
 Amendments/*
 
