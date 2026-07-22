@@ -1,0 +1,41 @@
+table dim_surgeon
+	lineageTag: fac8dae8-1c0e-4109-a3fc-8ee6bcc0ae77
+
+	column surgeon_emp_id
+		dataType: string
+		isKey
+		lineageTag: 70d8f3af-bdd1-4878-a2fc-578891a7b6da
+		summarizeBy: none
+		sourceColumn: surgeon_emp_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column surgeon_specialty
+		dataType: string
+		lineageTag: 192a96f9-5f0e-4b62-8a4b-0d8123d5853f
+		summarizeBy: none
+		sourceColumn: surgeon_specialty
+
+		annotation SummarizationSetBy = Automatic
+
+	column npi_billing
+		dataType: int64
+		formatString: 0
+		lineageTag: 66c809f0-d916-412f-97b7-5268cbe7d8d8
+		summarizeBy: none
+		sourceColumn: npi_billing
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_surgeon = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("DESKTOP-H5HVD7F\SQLEXPRESS"),
+				    HCWarehouse_N2 = Source{[Name="HCWarehouse_N2"]}[Data],
+				    gold_vw_dim_surgeon = HCWarehouse_N2{[Schema="gold",Item="vw_dim_surgeon"]}[Data]
+				in
+				    gold_vw_dim_surgeon
+
+	annotation PBI_ResultType = Table
+

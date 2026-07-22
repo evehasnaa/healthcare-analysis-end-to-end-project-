@@ -1,0 +1,116 @@
+table dim_encounter_date
+	lineageTag: 2b1401fc-040b-464c-83de-828fe0865edf
+	dataCategory: Time
+
+	column date_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: afa5758d-7c1e-4c33-933a-e052eebe260b
+		summarizeBy: none
+		sourceColumn: date_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 55503496-5a25-47d5-8034-e09c187e22c0
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: be0417a7-8054-4f40-9a96-4be514133f58
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: ecc065a8-fc68-4418-a74d-d4ea1479fa41
+		summarizeBy: none
+		sourceColumn: calendar_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: ca14b0ef-9c5b-4d47-8329-6390ba7975ca
+		summarizeBy: none
+		sourceColumn: calendar_month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_month_name
+		dataType: string
+		lineageTag: be7b0066-36e2-4c42-a122-68d3d691a9a9
+		summarizeBy: none
+		sourceColumn: calendar_month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_week_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 239a8a94-d060-41f8-98fe-d3f1391c45af
+		summarizeBy: none
+		sourceColumn: calendar_week_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ad0918f-f699-4fa0-b18c-82de7c2cdf8b
+		summarizeBy: none
+		sourceColumn: day_of_week_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_name
+		dataType: string
+		lineageTag: e24939c6-abca-4e12-a047-0d5fe2265007
+		summarizeBy: none
+		sourceColumn: day_of_week_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: d97977dd-1743-4e58-b87f-216720a05940
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_us_federal_holiday
+		dataType: int64
+		formatString: 0
+		lineageTag: b5a42ae8-3bc2-45e6-ba88-792a31e5738e
+		summarizeBy: none
+		sourceColumn: is_us_federal_holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_encounter_date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("DESKTOP-H5HVD7F\SQLEXPRESS"),
+				    HCWarehouse_N2 = Source{[Name="HCWarehouse_N2"]}[Data],
+				    gold_vw_dim_encounter_date = HCWarehouse_N2{[Schema="gold",Item="vw_dim_encounter_date"]}[Data]
+				in
+				    gold_vw_dim_encounter_date
+
+	annotation PBI_ResultType = Table
+

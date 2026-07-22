@@ -1,0 +1,40 @@
+table dim_diagnosis
+	lineageTag: 6af9b313-813b-4305-a92b-49190c8e3c00
+
+	column icd10_code
+		dataType: string
+		isKey
+		lineageTag: b6e10703-9df9-4be0-a6b7-307346c40792
+		summarizeBy: none
+		sourceColumn: icd10_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnosis_display
+		dataType: string
+		lineageTag: 986d58a3-16d6-49af-b1c2-a84edf7805fc
+		summarizeBy: none
+		sourceColumn: diagnosis_display
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnosis_category
+		dataType: string
+		lineageTag: cdf389d4-d079-4a85-a51f-617499da5f5c
+		summarizeBy: none
+		sourceColumn: diagnosis_category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_diagnosis = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("DESKTOP-H5HVD7F\SQLEXPRESS"),
+				    HCWarehouse_N2 = Source{[Name="HCWarehouse_N2"]}[Data],
+				    gold_vw_dim_diagnosis = HCWarehouse_N2{[Schema="gold",Item="vw_dim_diagnosis"]}[Data]
+				in
+				    gold_vw_dim_diagnosis
+
+	annotation PBI_ResultType = Table
+

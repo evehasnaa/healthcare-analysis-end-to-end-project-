@@ -1,0 +1,172 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 632.4472770000001,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "dim_diagnosis",
+          "nodeLineageTag": "6af9b313-813b-4305-a92b-49190c8e3c00",
+          "size": {
+            "height": 183.88809800000004,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1131.8671784511928,
+            "y": 229.68228720889684
+          },
+          "nodeIndex": "dim_encounter_date",
+          "size": {
+            "height": 211.4219499999999,
+            "width": 237.54312199999981
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 851.43617651046475,
+            "y": 0
+          },
+          "nodeIndex": "dim_nurse",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1135.2563524511929,
+            "y": 0
+          },
+          "nodeIndex": "dim_patient",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 254.65691450399441,
+            "y": 0
+          },
+          "nodeIndex": "dim_payer",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 191.29844462143183
+          },
+          "nodeIndex": "dim_procedure",
+          "nodeLineageTag": "73a01ae9-9a4c-4f79-b608-e87d3229a4b8",
+          "size": {
+            "height": 213.20278100000002,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 521.981173410248,
+            "y": 235.74233317576252
+          },
+          "nodeIndex": "dim_safety_incident",
+          "nodeLineageTag": "ce5387b8-3053-4a4b-8940-96440b43007a",
+          "size": {
+            "height": 206.11653699999994,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 843.73264311328819,
+            "y": 249.076043370992
+          },
+          "nodeIndex": "dim_surgeon",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 519.77149355085635,
+            "y": 0
+          },
+          "nodeIndex": "dim_surgical_kit",
+          "nodeLineageTag": "2d260271-7138-4a0f-ad76-cdd72d657570",
+          "size": {
+            "height": 221.258732,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 258.12382167955963,
+            "y": 193.43977400451809
+          },
+          "nodeIndex": "dim_unit",
+          "nodeLineageTag": "cef2526f-0adc-4070-b68d-a8fe81847d46",
+          "size": {
+            "height": 209.65965900000003,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1228.4582809043497,
+            "y": 572.61927074553955
+          },
+          "nodeIndex": "fact_encounter",
+          "nodeLineageTag": "faf28df4-7fe8-4fd4-aac6-ecf12788d546",
+          "size": {
+            "height": 300,
+            "width": 334.978977
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1613.4372579043497,
+            "y": 384.30963537276978
+          },
+          "nodeIndex": "measure",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 56.447393005377734,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": true,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

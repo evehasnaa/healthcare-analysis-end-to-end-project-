@@ -1,0 +1,61 @@
+relationship 09074f5d-91ef-42d7-9c05-c3c590cca9ad
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_encounter.triage_date
+	toColumn: LocalDateTable_ffc625b5-bdff-46e8-a346-07cf28a80965.Date
+
+relationship af0dfa54-6450-450d-b4a9-af552ae4c426
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_encounter.readmission_window_end
+	toColumn: LocalDateTable_67589b06-852a-4342-a92a-f396d1353c5f.Date
+
+relationship 28d7f92a-b8f7-3212-210d-810f972a2fd5
+	fromColumn: fact_encounter.triage_date_sk
+	toColumn: dim_encounter_date.date_sk
+
+relationship 8ff12f7c-eeba-aedf-f4bb-100ef18df919
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact_encounter.discharge_date
+	toColumn: dim_encounter_date.date_sk
+
+relationship c3932756-3c2a-805b-02bc-6e47cb9b2de1
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact_encounter.surgeon_emp_id
+	toColumn: dim_surgeon.surgeon_emp_id
+
+relationship cae650fd-41d2-9b4e-aeb5-f1d2a57a026f
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: fact_encounter.incident_sk
+	toColumn: dim_safety_incident.incident_sk
+
+relationship afd9c5da-f4d2-8afc-4cde-6256b78e5301
+	fromColumn: fact_encounter.nurse_emp_id
+	toColumn: dim_nurse.nurse_emp_id
+
+relationship daf851a4-6495-1ac4-f5ec-c4d4689ae994
+	fromColumn: fact_encounter.surgical_kit_id
+	toColumn: dim_surgical_kit.surgical_kit_id
+
+relationship fe6d7064-5712-5521-279b-290e2070dc07
+	fromColumn: fact_encounter.unit_sk
+	toColumn: dim_unit.unit_sk
+
+relationship 292a5cdd-576f-d3bd-00de-7b725bd7d486
+	fromColumn: fact_encounter.payer_sk
+	toColumn: dim_payer.payer_sk
+
+relationship 5a150b96-1199-f866-0912-cae73083b5e3
+	fromColumn: fact_encounter.cpt_code
+	toColumn: dim_procedure.cpt_code
+
+relationship 98b5dcbb-08c4-fe0f-6875-5364747ac150
+	fromColumn: fact_encounter.icd10_code
+	toColumn: dim_diagnosis.icd10_code
+
+relationship 48165cd5-597e-95cc-9b2f-d82cf8f95f58
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_patient.patient_id
+	toColumn: fact_encounter.patient_id
+

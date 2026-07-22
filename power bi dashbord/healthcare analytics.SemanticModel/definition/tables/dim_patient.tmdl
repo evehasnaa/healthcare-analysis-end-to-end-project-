@@ -1,0 +1,57 @@
+table dim_patient
+	lineageTag: aa35ff92-d7e3-4b1b-9fc0-cb096c01864f
+
+	column patient_id
+		dataType: string
+		lineageTag: 7fba5719-e315-49ba-ae3f-0cea9251ffcb
+		summarizeBy: none
+		sourceColumn: patient_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column birth_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 86b5df00-9dba-4c90-9277-9f01c936edc7
+		summarizeBy: sum
+		sourceColumn: birth_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column sex
+		dataType: string
+		lineageTag: 64a8464d-4249-4383-929f-6d3081361a5b
+		summarizeBy: none
+		sourceColumn: sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column race_ethnicity
+		dataType: string
+		lineageTag: 8c8ae0dc-5a4a-4019-8a63-b8a7271e7f77
+		summarizeBy: none
+		sourceColumn: race_ethnicity
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 3349f3d3-8fa3-4daa-906c-ca5f985ed8bd
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_patient = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("DESKTOP-H5HVD7F\SQLEXPRESS"),
+				    HCWarehouse_N2 = Source{[Name="HCWarehouse_N2"]}[Data],
+				    gold_vw_dim_patient = HCWarehouse_N2{[Schema="gold",Item="vw_dim_patient"]}[Data]
+				in
+				    gold_vw_dim_patient
+
+	annotation PBI_ResultType = Table
+

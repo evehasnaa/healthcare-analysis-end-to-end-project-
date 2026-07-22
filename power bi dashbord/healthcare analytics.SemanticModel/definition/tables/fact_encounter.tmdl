@@ -1,0 +1,670 @@
+table fact_encounter
+	lineageTag: faf28df4-7fe8-4fd4-aac6-ecf12788d546
+
+	column encounter_id
+		dataType: string
+		lineageTag: 81ec6340-466e-424b-ad82-ebe0213e7758
+		summarizeBy: none
+		sourceColumn: encounter_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_id
+		dataType: string
+		lineageTag: 39412f2c-9fc4-4f1b-bc3d-fd0ed92423b3
+		summarizeBy: none
+		sourceColumn: patient_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column icd10_code
+		dataType: string
+		lineageTag: 581f808a-5f09-4dd6-8e7e-9436f0445f7e
+		summarizeBy: none
+		sourceColumn: icd10_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpt_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 640035b8-5fa6-4fe1-895e-a0a161496f50
+		summarizeBy: none
+		sourceColumn: cpt_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column nurse_emp_id
+		dataType: string
+		lineageTag: e9d766ac-a35a-420c-b3bb-53b9043a204b
+		summarizeBy: none
+		sourceColumn: nurse_emp_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column surgeon_emp_id
+		dataType: string
+		lineageTag: e940c892-aac1-4fc3-9e0d-b288254f3f72
+		summarizeBy: none
+		sourceColumn: surgeon_emp_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column surgical_kit_id
+		dataType: string
+		lineageTag: 60d2bd7e-6384-4cab-8193-d5803f5613eb
+		summarizeBy: none
+		sourceColumn: surgical_kit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payer_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 627b54de-30d4-49f8-ab11-4ce610d93e92
+		summarizeBy: none
+		sourceColumn: payer_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 485c058c-8125-4b30-8d2a-a7ceb78b7393
+		summarizeBy: none
+		sourceColumn: unit_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: e4f39eb1-c0e6-4511-adce-0c36753cfc26
+		summarizeBy: none
+		sourceColumn: incident_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column discharge_date_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: d3fd86d5-a7e7-4bff-9ba3-5830fa2c59ea
+		summarizeBy: sum
+		sourceColumn: discharge_date_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column triage_date_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: c0026da6-dca3-465d-94b6-2a15452793de
+		summarizeBy: none
+		sourceColumn: triage_date_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column discharge_date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: f878cbe7-7738-404f-81a7-c1154fa1d298
+		summarizeBy: none
+		sourceColumn: discharge_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column triage_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 42012989-5150-4dd0-a605-dc3c649e8785
+		summarizeBy: none
+		sourceColumn: triage_date
+
+		variation Variation
+			isDefault
+			relationship: 09074f5d-91ef-42d7-9c05-c3c590cca9ad
+			defaultHierarchy: LocalDateTable_ffc625b5-bdff-46e8-a346-07cf28a80965.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column severity_index
+		dataType: double
+		lineageTag: e91cfd9a-1436-4da1-a938-15cb58014813
+		summarizeBy: sum
+		sourceColumn: severity_index
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column severity_tier
+		dataType: string
+		lineageTag: 610a835e-e3bd-495f-923e-33816d177206
+		summarizeBy: none
+		sourceColumn: severity_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column comorbidity_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 97812ea0-88bb-42b4-bdb9-b14f16d99117
+		summarizeBy: sum
+		sourceColumn: comorbidity_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column readmission_30d_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: f3d163dc-7c5a-417a-8943-01521875bd6f
+		summarizeBy: sum
+		sourceColumn: readmission_30d_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column medication_adherence_pdc
+		dataType: double
+		lineageTag: d81483ed-776b-495e-9aab-55211d61253e
+		summarizeBy: sum
+		sourceColumn: medication_adherence_pdc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column medication_adherent_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 79e982b4-395e-4399-b815-2747dac303e2
+		summarizeBy: sum
+		sourceColumn: medication_adherent_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column los_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 880a7bd0-8af8-4a0f-a0d4-b6d07ab32196
+		summarizeBy: sum
+		sourceColumn: los_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column hba1c_pct
+		dataType: double
+		lineageTag: 0bf4620a-2335-4e76-8d94-d0a6aa9c17c3
+		summarizeBy: sum
+		sourceColumn: hba1c_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column glycemic_control_tier
+		dataType: string
+		lineageTag: 1a27c2aa-bd03-4999-8486-45d6cb7d0065
+		summarizeBy: none
+		sourceColumn: glycemic_control_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_or_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 9542e9c4-8e65-4036-982b-92c0aedc18b1
+		summarizeBy: sum
+		sourceColumn: actual_or_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_efficiency_ratio
+		dataType: double
+		lineageTag: 597ba286-af80-406f-9951-50e8a32cd6b4
+		summarizeBy: sum
+		sourceColumn: or_efficiency_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column or_turnover_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 88441340-32ea-46c1-accf-f6440f3b194b
+		summarizeBy: sum
+		sourceColumn: or_turnover_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column door_to_admit_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 04d52623-a331-4da0-9536-39d655f71189
+		summarizeBy: sum
+		sourceColumn: door_to_admit_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column bed_wait_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 436e2f60-6d59-4f4a-853d-3fec3e66936f
+		summarizeBy: sum
+		sourceColumn: bed_wait_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column admit_to_or_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 84705173-fdb4-4adf-829e-5afac6d29c73
+		summarizeBy: sum
+		sourceColumn: admit_to_or_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column bed_occupancy_pct
+		dataType: double
+		lineageTag: 6333ddeb-e8c0-48bd-b674-b34fb7e1da7d
+		summarizeBy: sum
+		sourceColumn: bed_occupancy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column high_occupancy_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 527e43d5-f9a7-4042-a4c5-c6be02241e65
+		summarizeBy: sum
+		sourceColumn: high_occupancy_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column safety_incident_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 06fb892c-c3b7-44bf-a3b5-c7303fec647a
+		summarizeBy: sum
+		sourceColumn: safety_incident_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column readmission_window_end
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 90428b89-8281-4ed0-935f-767b4df0f3a3
+		summarizeBy: none
+		sourceColumn: readmission_window_end
+
+		variation Variation
+			isDefault
+			relationship: af0dfa54-6450-450d-b4a9-af552ae4c426
+			defaultHierarchy: LocalDateTable_67589b06-852a-4342-a92a-f396d1353c5f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column submitted_charge_usd
+		dataType: double
+		lineageTag: 47cc8933-7680-4d7f-a740-8f1f96ff55d9
+		summarizeBy: sum
+		sourceColumn: submitted_charge_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column allowed_amount_usd
+		dataType: double
+		lineageTag: a74c511e-49e1-4ee0-8a0c-1bffef488f61
+		summarizeBy: sum
+		sourceColumn: allowed_amount_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column patient_responsibility_usd
+		dataType: double
+		lineageTag: fb064739-af31-46d3-b744-154b3afa1c0b
+		summarizeBy: sum
+		sourceColumn: patient_responsibility_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column drg_weight
+		dataType: double
+		lineageTag: c80a077c-2453-467e-96a4-4ca1b84ec780
+		summarizeBy: sum
+		sourceColumn: drg_weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column charge_inflation_ratio
+		dataType: double
+		lineageTag: f721f081-6564-44e8-8b86-b9ec41683a1a
+		summarizeBy: sum
+		sourceColumn: charge_inflation_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_reimbursement_usd
+		dataType: double
+		lineageTag: c18eb4b8-823a-46bc-944e-f9c8170a15d7
+		summarizeBy: sum
+		sourceColumn: expected_reimbursement_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column margin_estimate_usd
+		dataType: double
+		lineageTag: 0e889a35-0de0-489e-83f2-08c91dbe1452
+		summarizeBy: sum
+		sourceColumn: margin_estimate_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column any_fraud_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: caeba229-5cea-4a6b-b252-45f9550f3037
+		summarizeBy: sum
+		sourceColumn: any_fraud_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_upcoding_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ad7be4c-525e-4492-bcae-4afcf0eb38c9
+		summarizeBy: sum
+		sourceColumn: fraud_upcoding_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_duplicate_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: cde11229-feaf-4917-8929-977aedc77e04
+		summarizeBy: sum
+		sourceColumn: fraud_duplicate_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_unbundling_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 8595741d-b495-4d8e-b1b5-220704590b77
+		summarizeBy: sum
+		sourceColumn: fraud_unbundling_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column patients_per_nurse_ratio
+		dataType: int64
+		formatString: 0
+		lineageTag: ea8cf314-a6b1-4399-b79e-6b2dd8218ab5
+		summarizeBy: sum
+		sourceColumn: patients_per_nurse_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column overtime_hours
+		dataType: double
+		lineageTag: a2524eee-e3e4-4a7a-b4d9-a77b7fceb41f
+		summarizeBy: sum
+		sourceColumn: overtime_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column burnout_composite
+		dataType: double
+		lineageTag: 9b9130e6-022e-403d-a3f8-38207035bb5f
+		summarizeBy: sum
+		sourceColumn: burnout_composite
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column burnout_tier
+		dataType: string
+		lineageTag: da706ae6-e42e-4980-9c1b-9a71db4ceb74
+		summarizeBy: none
+		sourceColumn: burnout_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column turnover_risk_index
+		dataType: double
+		lineageTag: fedd4b56-be7b-4c1c-b908-531eef0927b7
+		summarizeBy: sum
+		sourceColumn: turnover_risk_index
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column high_turnover_risk_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: c50bc8aa-cf78-4ff2-9385-0e1388c96026
+		summarizeBy: sum
+		sourceColumn: high_turnover_risk_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column float_nurse_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: b8ecb3e0-865c-4c86-92db-9bdc3f91eeae
+		summarizeBy: sum
+		sourceColumn: float_nurse_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column cahps_nurse_communication
+		dataType: double
+		lineageTag: fe633f1b-ae2e-481f-a0e3-b1ab121b9d89
+		summarizeBy: sum
+		sourceColumn: cahps_nurse_communication
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cahps_doctor_communication
+		dataType: double
+		lineageTag: 386d962e-c356-4210-bba3-d3f6a4f93c6a
+		summarizeBy: sum
+		sourceColumn: cahps_doctor_communication
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cahps_responsiveness
+		dataType: double
+		lineageTag: ccc2aa4c-0ac1-45d3-afa2-121bb6b578c8
+		summarizeBy: sum
+		sourceColumn: cahps_responsiveness
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cahps_pain_management
+		dataType: double
+		lineageTag: 1c258922-83ee-4bae-8e61-efddfa51ec95
+		summarizeBy: sum
+		sourceColumn: cahps_pain_management
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cahps_discharge_info
+		dataType: double
+		lineageTag: 100aaa8c-fcd5-435f-8bc2-3d283a20c845
+		summarizeBy: sum
+		sourceColumn: cahps_discharge_info
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cahps_care_transition
+		dataType: double
+		lineageTag: 28224264-d2b5-4c4b-9480-4250005bd65a
+		summarizeBy: sum
+		sourceColumn: cahps_care_transition
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cahps_cleanliness
+		dataType: double
+		lineageTag: f7d95370-b115-42c1-aea9-070cd0bfbab8
+		summarizeBy: sum
+		sourceColumn: cahps_cleanliness
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cahps_quietness
+		dataType: double
+		lineageTag: 42377f59-2cce-4905-9c14-61a01fffa883
+		summarizeBy: sum
+		sourceColumn: cahps_quietness
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column days_of_supply
+		dataType: double
+		lineageTag: 448ba5eb-0b9d-461b-a752-28820ea60d94
+		summarizeBy: sum
+		sourceColumn: days_of_supply
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stockout_risk_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 1643d624-528b-40f0-8ace-5071cc4281d1
+		summarizeBy: sum
+		sourceColumn: stockout_risk_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column hedis_hba1c_tested
+		dataType: int64
+		formatString: 0
+		lineageTag: 07e949a2-4918-4f76-86f2-bf9bf9269593
+		summarizeBy: sum
+		sourceColumn: hedis_hba1c_tested
+
+		annotation SummarizationSetBy = Automatic
+
+	column hedis_hba1c_poor_control
+		dataType: int64
+		formatString: 0
+		lineageTag: c045df8e-89a3-4aef-b642-595799ddb43d
+		summarizeBy: sum
+		sourceColumn: hedis_hba1c_poor_control
+
+		annotation SummarizationSetBy = Automatic
+
+	column himss_emram_stage
+		dataType: int64
+		formatString: 0
+		lineageTag: fa210c88-461e-4ec9-b8a4-540b4f6cb7fd
+		summarizeBy: sum
+		sourceColumn: himss_emram_stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: 600808c2-fee6-45d4-b0d0-6905cff1df61
+		summarizeBy: sum
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: 06d833eb-b3d8-4c99-9983-0e5852692be7
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column encounter_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f1f7974-dc81-4f70-a20f-e61948c9a4ed
+		summarizeBy: sum
+		sourceColumn: encounter_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column encounter_day_of_week
+		dataType: string
+		lineageTag: 20b464f3-a986-4dfc-a071-c49ff1b11f05
+		summarizeBy: none
+		sourceColumn: encounter_day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column encounter_year
+		dataType: int64
+		formatString: 0
+		lineageTag: a250cffe-8ec0-4094-8c0d-a49a8cefe7e1
+		summarizeBy: sum
+		sourceColumn: encounter_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_encounter = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("DESKTOP-H5HVD7F\SQLEXPRESS"),
+				    HCWarehouse_N2 = Source{[Name="HCWarehouse_N2"]}[Data],
+				    gold_vw_fact_encounter = HCWarehouse_N2{[Schema="gold",Item="vw_fact_encounter"]}[Data]
+				in
+				    gold_vw_fact_encounter
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

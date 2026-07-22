@@ -1,0 +1,68 @@
+table dim_nurse
+	lineageTag: d46da7ad-42ef-4b22-9249-1c482e406d7c
+
+	column nurse_emp_id
+		dataType: string
+		isKey
+		lineageTag: 90dd6700-e016-4a76-b25d-633877e07de0
+		summarizeBy: none
+		sourceColumn: nurse_emp_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nurse_role
+		dataType: string
+		lineageTag: 0780aa88-720f-4a98-815c-88fe482bc30e
+		summarizeBy: none
+		sourceColumn: nurse_role
+
+		annotation SummarizationSetBy = Automatic
+
+	column nurse_unit
+		dataType: string
+		lineageTag: 40c7a4c2-c010-4ccb-9806-de356f6de5d9
+		summarizeBy: none
+		sourceColumn: nurse_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column nurse_tenure_years
+		dataType: double
+		lineageTag: 7f1298b7-573d-434d-bbb8-11ea20bc85c7
+		summarizeBy: none
+		sourceColumn: nurse_tenure_years
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column experience_tier
+		dataType: string
+		lineageTag: cf5db3e7-7f1a-41ec-a045-27892fc8858c
+		summarizeBy: none
+		sourceColumn: experience_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column nurse_fte
+		dataType: double
+		lineageTag: a53da427-45c6-47a0-b3a2-5e262905d739
+		summarizeBy: none
+		sourceColumn: nurse_fte
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_nurse = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("DESKTOP-H5HVD7F\SQLEXPRESS"),
+				    HCWarehouse_N2 = Source{[Name="HCWarehouse_N2"]}[Data],
+				    gold_vw_dim_nurse = HCWarehouse_N2{[Schema="gold",Item="vw_dim_nurse"]}[Data]
+				in
+				    gold_vw_dim_nurse
+
+	annotation PBI_ResultType = Table
+

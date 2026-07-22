@@ -1,0 +1,50 @@
+table dim_payer
+	lineageTag: faa4af96-7e8e-498a-a60d-cc6164194d78
+
+	column payer_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: e18529cb-e725-4c11-be71-136b4bb09106
+		summarizeBy: none
+		sourceColumn: payer_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column payer
+		dataType: string
+		lineageTag: 8383b0da-0599-41bc-be8f-9db9cd5458d0
+		summarizeBy: none
+		sourceColumn: payer
+
+		annotation SummarizationSetBy = Automatic
+
+	column payer_tier
+		dataType: string
+		lineageTag: 2289d375-757d-4134-983f-af1d84493b0f
+		summarizeBy: none
+		sourceColumn: payer_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column contractual_discount_rate
+		dataType: double
+		lineageTag: bc482c13-e9ca-4a17-85b3-6da3ad3c20ce
+		summarizeBy: none
+		sourceColumn: contractual_discount_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_payer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("DESKTOP-H5HVD7F\SQLEXPRESS"),
+				    HCWarehouse_N2 = Source{[Name="HCWarehouse_N2"]}[Data],
+				    gold_vw_dim_payer = HCWarehouse_N2{[Schema="gold",Item="vw_dim_payer"]}[Data]
+				in
+				    gold_vw_dim_payer
+
+	annotation PBI_ResultType = Table
+

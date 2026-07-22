@@ -1,0 +1,50 @@
+table dim_safety_incident
+	lineageTag: ce5387b8-3053-4a4b-8940-96440b43007a
+
+	column incident_sk
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: d1482833-dd39-4f8a-b7ca-0befee013bd1
+		summarizeBy: none
+		sourceColumn: incident_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_type
+		dataType: string
+		lineageTag: 6b3470ef-9ad3-4d3a-baf2-4a2672696e55
+		summarizeBy: none
+		sourceColumn: incident_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_severity
+		dataType: string
+		lineageTag: 1cc573ab-085d-4914-989e-de6b065c14b4
+		summarizeBy: none
+		sourceColumn: incident_severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_hac_eligible
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bab8af9-acb1-46c1-8617-3ad6001a27a7
+		summarizeBy: none
+		sourceColumn: is_hac_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_safety_incident = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("DESKTOP-H5HVD7F\SQLEXPRESS"),
+				    HCWarehouse_N2 = Source{[Name="HCWarehouse_N2"]}[Data],
+				    gold_vw_dim_safety_incident = HCWarehouse_N2{[Schema="gold",Item="vw_dim_safety_incident"]}[Data]
+				in
+				    gold_vw_dim_safety_incident
+
+	annotation PBI_ResultType = Table
+

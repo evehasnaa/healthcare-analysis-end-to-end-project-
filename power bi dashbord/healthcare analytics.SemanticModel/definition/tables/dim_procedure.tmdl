@@ -1,0 +1,50 @@
+table dim_procedure
+	lineageTag: 73a01ae9-9a4c-4f79-b608-e87d3229a4b8
+
+	column cpt_code
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: df77e681-2295-4bb7-a41d-91b5b4096811
+		summarizeBy: none
+		sourceColumn: cpt_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column procedure_display
+		dataType: string
+		lineageTag: eeb6a8e4-6b54-408c-a9ed-cba29dcb55d2
+		summarizeBy: none
+		sourceColumn: procedure_display
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_or_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: c30da602-945c-4529-8839-e79b972db20b
+		summarizeBy: none
+		sourceColumn: expected_or_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_line
+		dataType: string
+		lineageTag: a94fd7af-23dc-4450-a0fc-8ff89d4e55ad
+		summarizeBy: none
+		sourceColumn: service_line
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_procedure = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("DESKTOP-H5HVD7F\SQLEXPRESS"),
+				    HCWarehouse_N2 = Source{[Name="HCWarehouse_N2"]}[Data],
+				    gold_vw_dim_procedure = HCWarehouse_N2{[Schema="gold",Item="vw_dim_procedure"]}[Data]
+				in
+				    gold_vw_dim_procedure
+
+	annotation PBI_ResultType = Table
+
